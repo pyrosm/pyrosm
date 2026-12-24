@@ -110,6 +110,41 @@ def test_search_source_resolves_known_names(name, fragment):
     assert fragment.lower() in rec["url"].lower()
 
 
+def test_available_names_have_no_hyphens():
+    names = [name for group in available["regions"].values() for name in group]
+    for group in available["subregions"].values():
+        names += group
+    assert [name for name in names if "-" in name] == []
+
+
+@pytest.mark.parametrize(
+    "region,name",
+    [
+        ("asia", "east_timor"),
+        ("australia_oceania", "ile_de_clipperton"),
+        ("australia_oceania", "pitcairn_islands"),
+        ("australia_oceania", "polynesie_francaise"),
+        ("australia_oceania", "wallis_et_futuna"),
+        ("central_america", "costa_rica"),
+        ("central_america", "el_salvador"),
+    ],
+)
+def test_names_that_had_hyphens_resolve_in_every_spelling(region, name):
+    # These names were listed with hyphens, so the old names keep working.
+    from pyrosm.data import _resolve_dataset
+
+    old = name.replace("_", "-")
+    record = getattr(sources, region).__dict__[name]
+    assert record["name"] == old + "-latest.osm.pbf"
+    assert record["url"].endswith(f"/{old}/{old}-latest.osm.pbf")
+    for spelling in (name, old, name.replace("_", " ")):
+        assert _resolve_dataset(spelling) == ("source", record)
+        assert search_source(f"{region}/{spelling}") == record
+    for spelling in (name, old):
+        assert search_source(spelling) == record
+        assert getattr(getattr(sources, region), spelling) == record
+
+
 def test_spain_region_attribute_access_uses_ascii_names():
     rec = sources.europe.spain.pais_vasco
     assert rec["url"].endswith("pais-vasco-latest.osm.pbf")
