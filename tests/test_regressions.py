@@ -4156,6 +4156,9 @@ def test_get_boundaries_finds_the_name_as_plain_text(engine, tmp_path):
     assert osm.get_boundaries(name="KAMP")["name"].tolist() == ["Kamppi"]
     with pytest.warns(UserWarning, match="Could not find any boundaries"):
         assert osm.get_boundaries(name="Helsinki") is None
+    # The name is found also when it is not among the tags to keep.
+    found = osm.get_boundaries(name="Kamppi", tags_to_keep=["admin_level"])
+    assert found["name"].tolist() == ["Kamppi"]
 
 
 @pytest.mark.parametrize("engine", ["out_of_core", "in_memory"])

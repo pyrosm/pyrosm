@@ -297,6 +297,13 @@ def _boundary_filter(custom_filter, boundary_type):
     return require_layer_key(validate_custom_filter(custom_filter), "boundary", value)
 
 
+def _boundary_keys(read_filter, name):
+    """The keys a boundary read selects by: those of its ``read_filter`` (see
+    :func:`_boundary_filter`) and, when a ``name`` is searched for, ``name``."""
+    keys = list(read_filter.keys())
+    return keys if name is None else keys + ["name"]
+
+
 def get_buildings(
     filepath,
     custom_filter=None,
@@ -508,7 +515,10 @@ def get_boundaries(
         custom_filter,
         "keep",
         read_tag_columns(
-            Conf.tags.boundary, extra_attributes, tags_to_keep, custom_filter.keys()
+            Conf.tags.boundary,
+            extra_attributes,
+            tags_to_keep,
+            _boundary_keys(custom_filter, name),
         ),
         workers,
         output,

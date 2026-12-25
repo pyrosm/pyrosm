@@ -117,6 +117,7 @@ from pyrosm import engine as engine_backend
 from pyrosm.engine.pool import GRAPH_SHARES, NETWORK_NODES_SHARES
 from pyrosm.engine.readers import (
     _boundary_filter,
+    _boundary_keys,
     _network_filter_type,
     _network_spec,
     _poi_filter,
@@ -1564,7 +1565,10 @@ class OSM:
 
         read_filter = _boundary_filter(custom_filter, boundary_type)
         tags_as_columns = read_tag_columns(
-            self.conf.tags.boundary, extra_attributes, tags_to_keep, read_filter.keys()
+            self.conf.tags.boundary,
+            extra_attributes,
+            tags_to_keep,
+            _boundary_keys(read_filter, name),
         )
 
         with self._read_steps(timestamp, _LAYER_SHARES) as steps:
