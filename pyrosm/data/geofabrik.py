@@ -1122,7 +1122,7 @@ class AustraliaOceania:
         "australia",
         "cook_islands",
         "fiji",
-        "ile-de-clipperton",
+        "ile_de_clipperton",
         "kiribati",
         "marshall_islands",
         "micronesia",
@@ -1132,15 +1132,15 @@ class AustraliaOceania:
         "niue",
         "palau",
         "papua_new_guinea",
-        "pitcairn-islands",
-        "polynesie-francaise",
+        "pitcairn_islands",
+        "polynesie_francaise",
         "samoa",
         "solomon_islands",
         "tokelau",
         "tonga",
         "tuvalu",
         "vanuatu",
-        "wallis-et-futuna",
+        "wallis_et_futuna",
     ]
 
     australia = Australia()
@@ -1165,7 +1165,7 @@ class AustraliaOceania:
     __dict__ = _sources
 
     def __getattr__(self, name):
-        return self.__dict__[name]
+        return self.__dict__[name.replace("-", "_")]
 
     def __call__(self):
         return self.available
@@ -1268,9 +1268,9 @@ class CentralAmerica:
     regions = [
         "bahamas",
         "belize",
-        "costa-rica",
+        "costa_rica",
         "cuba",
-        "el-salvador",
+        "el_salvador",
         "guatemala",
         "haiti_and_domrep",
         "honduras",
@@ -1299,7 +1299,7 @@ class CentralAmerica:
     __dict__ = _sources
 
     def __getattr__(self, name):
-        return self.__dict__[name]
+        return self.__dict__[name.replace("-", "_")]
 
     def __call__(self):
         return self.available
@@ -1494,7 +1494,7 @@ class Asia:
         "bhutan",
         "cambodia",
         "china",
-        "east-timor",
+        "east_timor",
         "gcc_states",
         "india",
         "indonesia",
@@ -1550,7 +1550,7 @@ class Asia:
     __dict__ = _sources
 
     def __getattr__(self, name):
-        return self.__dict__[name]
+        return self.__dict__[name.replace("-", "_")]
 
     def __call__(self):
         return self.available

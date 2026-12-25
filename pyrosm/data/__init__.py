@@ -269,7 +269,7 @@ def search_source(name):
             raise ValueError(f"Could not retrieve url for '{name}'.")
         return source
 
-    found = _find_sources(name)
+    found = _find_sources(name) or _find_sources(name.replace("-", "_"))
     if not found:
         raise ValueError(f"Could not retrieve url for '{name}'.")
 
